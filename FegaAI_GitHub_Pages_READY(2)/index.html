@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101318">
+  <meta name="description" content="ElectroLens — распознавание электротоваров по фото и поиск совпадений у FEGA & Schmitt.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>ElectroLens</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI • ELECTRO</p>
+        <h1>ElectroLens</h1>
+        <p class="subtitle">Сфотографируй электротовар — ИИ определит, что это, зачем он нужен, основные характеристики и найдёт наиболее подходящее совпадение у FEGA &amp; Schmitt.</p>
+      </div>
+      <button id="installBtn" class="button secondary install-button" type="button">Установить приложение</button>
+    </header>
+
+    <section class="card capture-card">
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Выбрать фотографию">
+        <div id="emptyState" class="empty-state">
+          <div class="camera-symbol">⌁</div>
+          <h2>Добавь фото товара</h2>
+          <p>Лучше всего: крупно, без бликов, чтобы были видны логотип, надписи, клеммы и маркировка.</p>
+        </div>
+        <img id="preview" class="preview" alt="Выбранное фото" hidden>
+      </div>
+
+      <div class="actions two">
+        <button id="cameraBtn" class="button primary" type="button">📷 Сделать фото</button>
+        <button id="galleryBtn" class="button secondary" type="button">🖼️ Выбрать фото</button>
+      </div>
+
+      <input id="cameraInput" class="visually-hidden" type="file" accept="image/*" capture="environment">
+      <input id="galleryInput" class="visually-hidden" type="file" accept="image/*">
+
+      <div class="row">
+        <label for="languageSelect">Язык ответа</label>
+        <select id="languageSelect">
+          <option value="ru" selected>Русский</option>
+          <option value="de">Deutsch</option>
+          <option value="uk">Українська</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <button id="analyzeBtn" class="button analyze" type="button" disabled>
+        <span id="analyzeLabel">Распознать и найти в FEGA</span>
+        <span id="spinner" class="spinner" hidden></span>
+      </button>
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+
+    <section id="resultSection" class="results" hidden>
+      <article class="card result-card">
+        <div class="result-title-row">
+          <div>
+            <p class="eyebrow">РАСПОЗНАВАНИЕ</p>
+            <h2 id="productName">—</h2>
+          </div>
+          <div id="confidenceBadge" class="badge">—</div>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Производитель</dt><dd id="brand">—</dd></div>
+          <div><dt>Модель / серия</dt><dd id="model">—</dd></div>
+          <div><dt>Тип</dt><dd id="productType">—</dd></div>
+        </dl>
+
+        <h3>Зачем нужен</h3>
+        <p id="usage">—</p>
+
+        <h3>Что видно на фото</h3>
+        <div id="markings" class="chips"></div>
+
+        <h3>Характеристики</h3>
+        <div id="characteristics" class="spec-grid"></div>
+      </article>
+
+      <article class="card result-card">
+        <p class="eyebrow">FEGA &amp; SCHMITT</p>
+        <h2>Совпадение в каталоге</h2>
+        <div id="fegaSummary" class="fega-summary">—</div>
+        <div id="sourcesWrap" hidden>
+          <h3>Найденные страницы</h3>
+          <div id="sources" class="source-list"></div>
+        </div>
+        <a id="fegaSearchLink" class="button secondary full-width" href="https://www.fega-schmitt.de/" target="_blank" rel="noopener noreferrer">
+          Открыть FEGA &amp; Schmitt
+        </a>
+      </article>
+
+      <article class="card note-card">
+        <strong>Важно:</strong> распознавание по одной фотографии может ошибаться. Перед монтажом или заказом сверяй артикул, EAN, схему подключения и данные производителя на самом устройстве.
+      </article>
+    </section>
+
+    <footer>
+      <span>ElectroLens • неофициальный помощник</span>
+      <span>AI‑поиск ограничен FEGA &amp; Schmitt</span>
+    </footer>
+  </main>
+
+  <dialog id="installDialog">
+    <form method="dialog" class="dialog-card">
+      <h2>Установка приложения</h2>
+      <p id="installHelp">Открой меню браузера и выбери «Установить приложение» или «Добавить на главный экран».</p>
+      <button class="button primary" value="close">Понятно</button>
+    </form>
+  </dialog>
+
+  <script src="./config.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
